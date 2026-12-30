@@ -2,7 +2,7 @@
 
 An exploratory text analysis of sarcastic and non sarcastic news headlines. The notebook loads a labelled headline dataset, compares the two classes, builds word clouds for each, and prepares the text for modelling with a bag of words representation.
 
-This repository covers exploration and preprocessing. It does not train a classifier yet.
+This repository covers exploration and preprocessing. It does not train a classifier.
 
 ## What the notebook does
 
@@ -33,11 +33,6 @@ jupyter notebook "Sarcasm Detection.ipynb"
 ```
 
 The notebook needs the NLTK stopword list. If it is missing, run `nltk.download('stopwords')` once.
-
-## Next steps
-
-- Train a baseline classifier on the count vectors and report accuracy and F1 on a held out split
-- Compare it with TF-IDF features and a small neural model
 
 ## Author
 
