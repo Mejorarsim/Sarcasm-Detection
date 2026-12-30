@@ -1,66 +1,44 @@
-TweetVisualizer: Real-Time Word Cloud from Twitter Streams
+# Sarcasm in News Headlines: Exploratory Analysis
 
-🚀 Project Overview
-- TweetVisualizer is a Python-based tool that generates dynamic word clouds from live Twitter data. 
-- By leveraging the Tweepy library for streaming tweets in real-time and the WordCloud library for visualization, this project offers an insightful way to analyze trending words on Twitter.
+An exploratory text analysis of sarcastic and non sarcastic news headlines. The notebook loads a labelled headline dataset, compares the two classes, builds word clouds for each, and prepares the text for modelling with a bag of words representation.
 
-✨ Features
-- Real-Time Twitter Stream: Captures tweets live based on specified keywords.
-- Dynamic Word Clouds: Generates word clouds that update in real-time.
-- Customizable Filters: Filter tweets by language, location, and more.
-- Interactive Visualization: Provides visual insight into trending words.
+This repository covers exploration and preprocessing. It does not train a classifier yet.
 
-🛠 Installation
+## What the notebook does
 
-  Prerequisites
-  - Python 3.8 or higher
-  - Twitter Developer Account for API access
-  
-  Clone the Repository
-  - git clone https://github.com/yourusername/TweetVisualizer.git
-  - cd TweetVisualizer
-  
-  Set Up Virtual Environment
-  - python -m venv venv
-  - source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-  
-  Install Dependencies
-  - pip install -r requirements.txt
+1. **Load the data.** Reads `Sarcasm_Headlines_Dataset.csv` into pandas.
+2. **Dataset overview.** Shape, columns, data types and missing values.
+3. **Class balance.** A count plot of sarcastic against non sarcastic headlines.
+4. **Word clouds.** One for all headlines, one for sarcastic and one for non sarcastic headlines.
+5. **Text preprocessing.** Removes punctuation and digits, tokenises, and removes stopwords with NLTK.
+6. **Vectorisation.** Converts the cleaned text to counts with scikit-learn's `CountVectorizer`.
+7. **Feature analysis.** Tests the idea that sarcastic headlines are longer, using headline length as a feature.
 
-🚀 Usage
-Running the Project
-  python app.py
+## Data
 
-Viewing the Word Cloud
-  Open index.html in your web browser to view the real-time word cloud.
+| File | Contents |
+| --- | --- |
+| `Sarcasm_Headlines_Dataset.csv` | About 28,600 headlines with columns `is_sarcastic`, `headline` and `article_link`. Used by the notebook. |
+| `Sarcasm_Headlines_Dataset.json` | 26,709 headlines in JSON Lines format with the same three fields. |
 
-⚙️ Configuration
-Configure keyword filters and other settings in config.py:
+The headlines come from The Onion (sarcastic) and HuffPost (non sarcastic), as shown by the article links in the data.
 
-# Keywords to track
-KEYWORDS = ["#python", "#AI", "#MachineLearning"]
+## Run it
 
-# Tweet language filter
-LANGUAGE = "en"
-📊 Examples - Here's how to visualize tweets containing the keywords "Python", "DataScience":
+```bash
+git clone https://github.com/Mejorarsim/Sarcasm-Detection.git
+cd Sarcasm-Detection
+pip install pandas numpy seaborn matplotlib scikit-learn nltk wordcloud jupyter
+jupyter notebook "Sarcasm Detection.ipynb"
+```
 
-# In config.py
-KEYWORDS = ["Python", "DataScience"]
+The notebook needs the NLTK stopword list. If it is missing, run `nltk.download('stopwords')` once.
 
-🤝 Contributing - We welcome contributions! Here’s how you can help:
- - Fork the repository
- - Create a new branch: git checkout -b feature-branch
- - Commit your changes: git commit -m 'Add new feature'
- - Push to the branch: git push origin feature-branch
- - Submit a Pull Request
-Please see our CONTRIBUTING.md for more details.
+## Next steps
 
-🙏 Acknowledgements
-  Tweepy - Python library for accessing the Twitter API.
-  WordCloud - A little word cloud generator in Python.
+- Train a baseline classifier on the count vectors and report accuracy and F1 on a held out split
+- Compare it with TF-IDF features and a small neural model
 
-📧 Contact
-  For any queries or feedback, please reach out at (https://www.linkedin.com/in/simran-g-97002291/)
-  This project was inspired by the need to visualize Twitter data effectively and interactively.
+## Author
 
-🌟 Star the Repo - If you found this project helpful, please star the repo to show your support!
+Simran Garg, [github.com/Mejorarsim](https://github.com/Mejorarsim)
